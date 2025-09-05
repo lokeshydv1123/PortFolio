@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lokesh Yadav • Android Developer</title>
+
+  <!-- Icons & Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg1: #f7f9fc;
+      --bg2: #eef2f7;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary1: #2563eb;
+      --primary2: #3b82f6;
+      --accent: #9333ea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav .brand { display: flex; align-items: center; font-weight: 700; font-size: 18px; color: var(--primary1);}
+    .nav .badge {
+      margin-right: 12px;
+      background: linear-gradient(90deg, var(--primary1), var(--primary2));
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 12px;
+    }
+    .nav .links a {
+      margin-left: 20px;
+      opacity: .9;
+      font-weight: 500;
+      color: var(--text);
+      transition: color .3s;
+    }
+    .nav .links a:hover { color: var(--primary1); }
+
+    /* Section styling */
+    section { padding: 80px 0; position: relative; }
+    h2.section-title { font-size: 28px; margin-bottom: 20px; font-weight: 700; position: relative; color: var(--primary1);}
+    h2.section-title::after {
+      content: '';
+      width: 60px;
+      height: 3px;
+      background: var(--primary2);
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .hero { padding-top: 100px; padding-bottom: 80px; }
+    .hero .wrap { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+    .hero .title { font-size: clamp(36px, 6vw, 68px); font-weight: 800; }
+    .hero .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 20px; }
+    .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; border: 1px solid #e2e8f0;
+      background: #fff;
+      color: var(--text); font-weight: 500;
+      cursor: pointer; transition: all .25s ease;
+      perspective: 1000px;
+    }
+    .btn.primary {
+      background: linear-gradient(90deg, var(--primary1), var(--primary2));
+      color: #fff;
+      border: none;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      transition: transform .2s, box-shadow .2s;
+      perspective: 1000px;
+    }
+
+    /* Grid */
+    .grid { display: grid; gap: 18px; }
+
+    /* Skills */
+    .skills { grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); }
+    .chip { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; background: #f1f5f9; }
+    .meter { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .meter>span { display: block; height: 100%; background: linear-gradient(90deg,var(--primary1),var(--accent)); width: 0; transition: width 1s ease; }
+
+    /* Projects */
+    .projects { grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); }
+    .tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #f1f5f9; font-size: 12px; margin-right: 8px; margin-top: 10px; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 18px; }
+    .timeline:before { content:""; position: absolute; left:8px; top:0; bottom:0; width:2px; background: linear-gradient(180deg,var(--primary1),var(--accent)); }
+    .timeline-item { position: relative; padding-left: 36px; margin-bottom: 20px; }
+    .timeline-item:before { content:""; position:absolute; left:0; top:8px; width:14px; height:14px; border-radius:50%; background: linear-gradient(90deg,var(--primary1),var(--accent)); }
+
+    /* Education */
+    .edu-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
+
+    /* Cover Letter */
+    .cover-letter { font-size: 16px; line-height: 1.6; color: var(--text);}
+    .cover-letter p { margin-bottom: 14px; }
+
+    /* Footer and scroll to top */
+    footer { text-align: center; padding: 30px 0; font-size: 14px; color: var(--muted); }
+    #toTop {
+      position: fixed; bottom: 18px; right: 18px;
+      background: linear-gradient(90deg, var(--primary1), var(--accent));
+      color: #fff; padding: 12px 16px; border-radius: 50%;
+      border: none; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+      transform: translateY(100px); transition: transform .2s;
+    }
+    #toTop.show { transform: translateY(0); }
+
+    @media(max-width:900px){.hero .wrap{flex-direction: column;}}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav container">
+    <div class="brand"><span class="badge">Android</span> Lokesh Yadav</div>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#cover">Cover Letter</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero container" id="home">
+    <div class="wrap">
+      <div data-aos="fade-right">
+        <h1 class="title">Hi, I'm Lokesh — <span style="color: var(--primary1)">Android Developer</span></h1>
+        <p class="subtitle">I build clean, scalable Android apps using Java, Kotlin & Firebase. I bring ideas to life with polished interfaces and thoughtful performance.</p>
+        <div class="cta">
+          <a class="btn primary" href="Lokesh_Resume.pdf" download><i class="ri-download-2-line"></i> Resume</a>
+          <a class="btn" href="Lokesh_Cover Letter.pdf" download><i class="ri-file-text-line"></i> Cover Letter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="card">
+        <p>I am a Computer Science graduate passionate about building impactful Android applications. My journey began with core Java and evolved into advanced Android development using Kotlin, Firebase, and REST APIs. I thrive on creating applications that are not only functional but also user-friendly and visually appealing.</p>
+
+        <p>
+Through my internships, I worked on real-world client projects where I learned how to design intuitive UIs, integrate APIs, optimize app performance, and collaborate effectively in agile teams. I strongly believe in continuous learning and am always exploring the latest Android technologies like Jetpack, Compose, and modular architecture.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid skills">
+        <div class="card"><div class="chip">Java</div><div class="meter" data-level="90"><span></span></div></div>
+        <div class="card"><div class="chip">Kotlin</div><div class="meter" data-level="85"><span></span></div></div>
+        <div class="card"><div class="chip">Firebase (Auth, RTDB)</div><div class="meter" data-level="75"><span></span></div></div>
+        <div class="card"><div class="chip">REST APIs</div><div class="meter" data-level="70"><span></span></div></div>
+        <div class="card"><div class="chip">Android Studio</div><div class="meter" data-level="90"><span></span></div></div>
+        <div class="card"><div class="chip">XML Layouts, UI/UX</div><div class="meter" data-level="95"><span></span></div></div>
+        <div class="card"><div class="chip">Material Design</div><div class="meter" data-level="70"><span></span></div></div>
+        <div class="card"><div class="chip">Git & GitHub</div><div class="meter" data-level="85"><span></span></div></div>
+        <div class="card"><div class="chip">Database</div><div class="meter" data-level="75"><span></span></div></div>
+        <div class="card"><div class="chip">Teamwork</div><div class="meter" data-level="90"><span></span></div></div>
+        <div class="card"><div class="chip">Problem Solving</div><div class="meter" data-level="90"><span></span></div></div>
+        <div class="card"><div class="chip">Adaptability</div><div class="meter" data-level="90"><span></span></div></div>
+        <div class="card"><div class="chip">Communication Skills</div><div class="meter" data-level="90"><span></span></div></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="grid projects">
+        <article class="card">
+          <h3>Joyers Android Application</h3>
+          <p>Developed an end-to-end lifestyle app where users can browse, book, and manage services. Built dynamic Android screens in Kotlin, integrated Firebase authentication, and optimized background services. Implemented offline caching, analytics tracking, and notification system. This project improved my ability to balance performance and usability while working with real-time user data.</p>
+          <div><span class="tag">Kotlin</span><span class="tag">Firebase</span><span class="tag">REST API's</span><span class="tag">UI/UX</span><span class="tag">Git & GitHub</span></div>
+
+        </article>
+        <article class="card">
+          <h3>Real-Time Chatting Application</h3>
+          <p>Designed and developed a real-time chat app with Firebase Realtime Database and authentication. Added push notifications, enhanced UI/UX using Material Design, and implemented local storage for offline support. Focused on ensuring smooth communication, scalability, and secure authentication, even with fluctuating network conditions.</p>
+          <div><span class="tag">Java</span><span class="tag">Firebase</span><span class="tag">Auth</span><span class="tag">XML Layouts</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="card">
+            <h3>Android Development Intern — SynapseIndia, Noida (June 2025 - Present)</h3>
+            <ul>
+              <li>Designed and developed responsive Android UIs using Java and Kotlin.</li>
+              <li>Integrated and tested REST APIs with Firebase services for secure authentication and data management.</li>
+              <li>Optimized app performance by profiling memory usage and fixing lifecycle issues, reducing crashes significantly.</li>
+              <li>Collaborated on GitHub with code reviews, version control, and branching strategies for smoother teamwork.</li>
+              <li>Contributed to the Joyers lifestyle app, improving usability and backend integration.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="card">
+            <h3>Android Intern — Prodigy InfoTech (June 2024 - September 2024)</h3>
+            <ul>
+              <li>Created multiple Android layouts and UI components with a focus on clean design.</li>
+              <li>Debugged Java code, improved stability, and integrated Firebase Realtime Database and authentication.</li>
+              <li>Implemented REST API calls, handled JSON parsing, and ensured data security.</li>
+              <li>Worked closely with QA teams to identify and resolve high-priority bugs before release.</li>
+              <li>Authored technical documentation and assisted with project handover.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="edu-grid">
+        <div class="card"><h3>B.Tech CSE</h3><p>Amity University Gurugram (2021–2025) | CGPA: 8.1</p></div>
+        <div class="card"><h3>Class 12</h3><p>Suraj School, Pataudi (2021) | 78%</p></div>
+        <div class="card"><h3>Class 10</h3><p>Suraj School, Pataudi (2019) | 81%</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cover Letter -->
+  <section id="cover" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Cover Letter</h2>
+      <div class="card cover-letter">
+        <p>Dear Hiring Manager,</p>
+        <p>I am writing to express my interest in the Android Developer role at your company. I recently completed my B.Tech in Computer Science and Engineering with a strong foundation in Java, Kotlin, and Android Studio, and I am eager to begin my professional career by contributing to impactful mobile projects.</p>
+        <p>During my internship at SynapseIndia, I worked on real-world client applications, where I designed responsive layouts, optimized performance, and integrated REST APIs. I also contributed to the Joyers lifestyle app, implementing authentication, notifications, and scalable UI features while following clean architecture principles. This experience strengthened my ability to write efficient, maintainable code and collaborate in team-based workflows using Git.</p>
+        <p>Earlier, at Prodigy InfoTech, I enhanced my skills by integrating Firebase for real-time databases and authentication, building UI layouts, and debugging Java code, which gave me valuable exposure to backend integration and secure user management.</p>
+        <p>As a fresher, I bring enthusiasm, adaptability, and a strong desire to learn modern Android practices like Jetpack components and modular development. I am also passionate about problem-solving and committed to delivering user-friendly, performance-driven applications. I believe my dedication and quick learning ability will allow me to contribute effectively from day one.</p>
+        <p>Sincerely,<br/>Lokesh Yadav<br/>Android Developer<br/>lokeshyadav112303@gmail.com<br/>+91 8950930948<br/>Gurugram, Haryana</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="card">
+        <p>I'm open to Android Developer opportunities. Let’s connect.</p>
+        <div class="cta">
+          <a class="btn" href="mailto:lokeshyadav112303@gmail.com"><i class="ri-mail-line"></i> Email</a>
+          <a class="btn" href="tel:+918950930948"><i class="ri-phone-line"></i> +91 89509 30948</a>
+          <a class="btn" target="_blank" href="https://www.linkedin.com/in/lokesh-yadav-151475221"><i class="ri-linkedin-box-fill"></i> LinkedIn</a>
+          <a class="btn" target="_blank" href="https://github.com/lokeshydv1123"><i class="ri-github-fill"></i> GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>© <span id="year"></span> Lokesh Yadav. All rights reserved.</footer>
+  <button id="toTop"><i class="ri-arrow-up-line"></i></button>
+
+  <!-- JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, easing: 'ease-in-out', once: true });
+
+    // Scroll to top
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      window.scrollY > 400 ? toTop.classList.add('show') : toTop.classList.remove('show');
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Tilt effect
+    const tiltItems = document.querySelectorAll('.btn, .card');
+    tiltItems.forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `rotateX(${y * 8}deg) rotateY(${x * -8}deg)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+
+    // Animate skill bars
+    document.querySelectorAll('.meter').forEach(m => {
+      const span = m.querySelector('span');
+      span.style.width = m.getAttribute('data-level') + '%';
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
